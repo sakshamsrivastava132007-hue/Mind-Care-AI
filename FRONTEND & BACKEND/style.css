@@ -1,0 +1,755 @@
+:root {
+    --primary: #256b55;
+    --primary-dark: #194c3d;
+    --background: #f5f8f5;
+    --surface: #ffffff;
+    --text: #26352f;
+    --muted: #69776f;
+    --border: #e0e8e2;
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e5a93d;
+    outline-offset: 3px;
+}
+
+.topbar {
+    min-height: 88px;
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    font-size: 38px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#languageSelect {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+}
+
+.hero {
+    margin: 32px auto;
+    width: 86%;
+    max-width: 1250px;
+    min-height: 285px;
+    padding: 38px;
+    border-radius: 25px;
+    background: #e4f2e8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.hero > div:first-child {
+    max-width: 650px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin: 10px 0 14px;
+}
+
+.hero p:not(.eyebrow) {
+    color: #53665a;
+    max-width: 590px;
+}
+
+.hero-icon {
+    font-size: clamp(70px, 10vw, 125px);
+    flex-shrink: 0;
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 19px;
+    font-weight: bold;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: #e8f3ec;
+    color: var(--primary-dark);
+    border: 1px solid #cfe3d5;
+}
+
+.secondary-btn:hover {
+    background: #d9ebdf;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: 0 auto 50px;
+}
+
+.section-heading {
+    margin: 40px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.section-heading h2,
+.panel h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.pill {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.game-card,
+.stat-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 5px 18px rgba(25, 60, 40, 0.035);
+}
+
+.game-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.purple {
+    background: #eee9ff;
+}
+
+.yellow {
+    background: #fff2cb;
+}
+
+.green {
+    background: #dff3e3;
+}
+
+.game-card h3 {
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.game-card p {
+    color: var(--muted);
+    flex-grow: 1;
+    margin: 8px 0 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-card span {
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.panel {
+    padding: 27px;
+    margin-top: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.panel-icon {
+    font-size: 33px;
+}
+
+.reminder-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-top: 24px;
+}
+
+.reminder-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.reminder-form input {
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cad7ce;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+}
+
+.small-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 17px;
+}
+
+.reminder-list {
+    margin-top: 18px;
+    display: grid;
+    gap: 10px;
+}
+
+.reminder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f4f8f4;
+    border: 1px solid var(--border);
+}
+
+.reminder-item strong {
+    display: block;
+}
+
+.reminder-item small {
+    color: var(--muted);
+}
+
+.delete-btn {
+    border: 1px solid #e3baba;
+    color: #923d3d;
+    background: #fff2f2;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f3f7f3;
+    color: var(--primary-dark);
+}
+
+.empty-row {
+    color: var(--muted);
+    text-align: center;
+}
+
+footer {
+    padding: 30px 7%;
+    background: white;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.disclaimer {
+    max-width: 850px;
+    margin: 12px auto 0;
+    font-size: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(18, 35, 27, 0.65);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    padding-right: 30px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 17px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 34px;
+    color: var(--muted);
+}
+
+.game-instructions {
+    color: var(--muted);
+}
+
+#gameArea {
+    margin-top: 20px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.memory-card {
+    min-height: 85px;
+    font-size: 32px;
+    background: #e7f3e9;
+    border: 2px solid #c7dfcd;
+    border-radius: 12px;
+}
+
+.memory-card:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.number-display {
+    text-align: center;
+    font-size: clamp(35px, 8vw, 55px);
+    font-weight: bold;
+    letter-spacing: 8px;
+    padding: 25px 0;
+    color: var(--primary-dark);
+}
+
+.game-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #bdcfc2;
+    border-radius: 10px;
+    font-size: 20px;
+    margin: 10px 0 15px;
+}
+
+.game-action {
+    margin-top: 10px;
+}
+
+.recall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.recall-item {
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    padding: 15px 5px;
+    font-size: 17px;
+}
+
+.recall-item.selected {
+    background: #e3f3e8;
+    border-color: var(--primary);
+}
+
+#gameFeedback {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media (max-width: 800px) {
+    .hero,
+    .container {
+        width: 92%;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reminder-form button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .topbar {
+        padding: 14px 4%;
+    }
+
+    .brand h1 {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .reminder-form {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-form button {
+        grid-column: auto;
+    }
+
+    .memory-grid {
+        gap: 6px;
+    }
+
+    .memory-card {
+        min-height: 65px;
+        font-size: 26px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+}
+/* MindCare AI Login Interface */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    background: linear-gradient(135deg, #e8f5ee, #f8f5ed);
+    font-family: Arial, sans-serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(30, 70, 50, 0.12);
+    text-align: center;
+}
+
+.login-logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5ee;
+    border-radius: 50%;
+    font-size: 38px;
+}
+
+.login-card h1 {
+    margin: 0;
+    color: #176b50;
+    font-size: 30px;
+}
+
+.login-subtitle {
+    margin: 10px 0 28px;
+    color: #64746b;
+    font-size: 14px;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+    color: #253b31;
+}
+
+.login-description {
+    color: #758078;
+    margin-bottom: 25px;
+}
+
+#loginForm {
+    text-align: left;
+}
+
+#loginForm label {
+    display: block;
+    margin: 17px 0 8px;
+    color: #30483b;
+    font-weight: 600;
+}
+
+#loginForm input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #d5e1d9;
+    border-radius: 10px;
+    background: #fbfdfb;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#loginForm input:focus {
+    outline: 2px solid #2b8b68;
+    border-color: transparent;
+}
+
+.password-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+#togglePassword {
+    min-height: 45px;
+    border: none;
+    background: #edf5ef;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: #176b50;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #10563f;
+}
+
+#loginMessage {
+    color: #176b50;
+    font-size: 14px;
+}
+
+.signup-text {
+    margin-top: 22px;
+    color: #68766e;
+    font-size: 14px;
+}
+
+#showSignup {
+    border: none;
+    background: transparent;
+    color: #176b50;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-footer {
+    margin-top: 25px;
+    color: #7b8980;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .login-card h1 {
+        font-size: 26px;
+    }
+}
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.language-box select {
+    padding: 10px 14px;
+    border: 1px solid #d5dfd8;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}

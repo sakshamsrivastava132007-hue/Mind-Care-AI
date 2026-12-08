@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare AI - User Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f6;
+            color: #29443b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #198b68;
+            color: white;
+            padding: 25px 15px;
+            box-sizing: border-box;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .sidebar button:hover {
+            background: #ffffff35;
+        }
+
+        main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .action {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #198b68;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            main {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>🧠 MindCare AI</h2>
+        <button onclick="showSection('overview')">🏠 Overview</button>
+        <button onclick="showSection('games')">🎮 Memory Games</button>
+        <button onclick="showSection('reminders')">⏰ Reminders</button>
+        <button onclick="showSection('activity')">📊 My Activity</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <main>
+        <section id="overview">
+            <h1>Welcome to MindCare AI!</h1>
+            <p>Care for your loved ones, made easier.</p>
+
+            <div class="card">
+                <h2>Your Memory Care Dashboard</h2>
+                <p>Practice memory games and manage your daily reminders.</p>
+            </div>
+        </section>
+
+        <section id="games" class="card">
+            <h2>🎮 Memory Games</h2>
+            <p>Go to the main website to access the available games.</p>
+           <button class="action" onclick="openGames()">
+    Explore Games
+</button>
+        </section>
+
+        <section id="reminders" class="card">
+            <h2>⏰ Daily Reminders</h2>
+            <label for="reminderText">Reminder:</label>
+            <input id="reminderText" type="text"
+                placeholder="Enter your reminder">
+
+            <label for="reminderTime">Time:</label>
+            <input id="reminderTime" type="time">
+
+<button class="action" onclick="saveReminder()">
+    Save Reminder
+</button>
+
+<p id="reminderMessage"></p>
+<ul id="reminderList"></ul>
+
+            <p id="reminderMessage"></p>
+            <ul id="reminderList"></ul>
+        </section>
+
+        <section id="activity" class="card">
+            <h2>📊 My Activity</h2>
+            <p>Welcome! Keep practising your memory games regularly.</p>
+        </section>
+    </main>
+</div>
+
+<script>
+    if (localStorage.getItem("mindcareRole") !== "user") {
+        window.location.href = "index.html";
+    }
+
+    function showSection(id) {
+        document.getElementById(id).scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    function logout() {
+        localStorage.removeItem("mindcareRole");
+        window.location.href = "index.html";
+    }
+
+    let alarmTimer;
+
+function saveReminder() {
+    const reminder = document.getElementById("reminderText").value.trim();
+    const time = document.getElementById("reminderTime").value;
+
+    if (!reminder || !time) {
+        alert("Reminder aur time dono bharo!");
+        return;
+    }
+
+    const now = new Date();
+    const alarm = new Date();
+
+    const [hours, minutes] = time.split(":");
+    alarm.setHours(Number(hours), Number(minutes), 0, 0);
+
+    if (alarm <= now) {
+        alarm.setDate(alarm.getDate() + 1);
+    }
+
+    clearTimeout(alarmTimer);
+
+    const delay = alarm.getTime() - now.getTime();
+
+    alarmTimer = setTimeout(() => {
+        alert("🔔 Reminder: " + reminder);
+
+        const sound = document.getElementById("alarmSound");
+        sound.loop = true;
+        sound.play().catch(() => {
+            alert("Alarm sound play nahi ho paya.");
+        });
+    }, delay);
+
+    document.getElementById("reminderMessage").textContent =
+        "🔔 Alarm set: " + reminder + " at " + time;
+
+    const li = document.createElement("li");
+    li.textContent = "🔔 " + reminder + " — " + time;
+    document.getElementById("reminderList").appendChild(li);
+}
+
+function stopAlarm() {
+    clearTimeout(alarmTimer);
+
+    const sound = document.getElementById("alarmSound");
+    sound.pause();
+    sound.currentTime = 0;
+}
+    function openGames() {
+    localStorage.setItem("returnToDashboard", "user.html");
+    window.location.href = "index.html#games";
+}
+</script>
+</body>
+</html>

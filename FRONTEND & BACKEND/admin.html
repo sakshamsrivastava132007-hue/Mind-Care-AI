@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindCare AI | Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f7f5;
+    color: #263b34;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #145c46;
+    color: white;
+    padding: 28px 18px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 38px;
+}
+
+.nav-item {
+    display: block;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #26775c;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.topbar p {
+    color: #708078;
+    margin-top: 8px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout {
+    background: #fee8e7;
+    color: #a52b2b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #173d2c0b;
+}
+
+.card p {
+    color: #718078;
+    margin-bottom: 14px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #17684d;
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    line-height: 1.7;
+    color: #64756c;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e9efeb;
+}
+
+th {
+    color: #64756c;
+    font-size: 14px;
+}
+
+.status {
+    background: #e0f5e9;
+    color: #17684d;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.notice {
+    background: #fff6df;
+    color: #795c16;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.section {
+    display: none;
+}
+
+.section.visible {
+    display: block;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .nav-item {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">🧠 MindCare AI</div>
+        <a class="nav-item active" data-section="overview">📊 Overview</a>
+        <a class="nav-item" data-section="users">👥 Users</a>
+        <a class="nav-item" data-section="games">🎮 Memory Games</a>
+        <a class="nav-item" data-section="reports">📈 Activity Reports</a>
+        <a class="nav-item" data-section="settings">⚙️ Settings</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Admin Dashboard</h1>
+                <p>Welcome back, Admin! Manage your MindCare platform.</p>
+            </div>
+            <button class="logout" id="logoutButton">Logout ↗</button>
+        </header>
+
+        <section id="overview" class="section visible">
+            <div class="cards">
+                <div class="card">
+                    <p>Registered Users</p>
+                    <h2 id="userCount">Demo</h2>
+                </div>
+                <div class="card">
+                    <p>Memory Games</p>
+                    <h2>3</h2>
+                </div>
+                <div class="card">
+                    <p>Activity Tracking</p>
+                    <h2>Ready</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Welcome to MindCare AI</h2>
+                <p>Monitor the platform's sections and help make memory assistance easier for older adults.</p>
+                <div class="notice">
+                    Demo dashboard: user statistics and reports will need a database to show real information.
+                </div>
+            </div>
+        </section>
+
+        <section id="users" class="section">
+            <div class="panel">
+                <h2>User Management</h2>
+                <p>This demo does not yet have a shared user database.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Account Type</th><th>Details</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Admin</td><td>Administrator account</td><td><span class="status">Demo</span></td></tr>
+                            <tr><td>User</td><td>Regular user account</td><td><span class="status">Demo</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="games" class="section">
+            <div class="panel">
+                <h2>Memory Games</h2>
+                <p>🧩 Memory Match</p>
+                <p>🔢 Number Memory</p>
+                <p>🖼️ Picture Recall</p>
+                <div class="notice">These are the game's names, not live usage statistics.</div>
+            </div>
+        </section>
+
+        <section id="reports" class="section">
+            <div class="panel">
+                <h2>Activity Reports</h2>
+                <p>Progress reports, game scores, and user activity will appear here after a database is connected.</p>
+            </div>
+        </section>
+
+        <section id="settings" class="section">
+            <div class="panel">
+                <h2>Settings</h2>
+                <p>MindCare AI Admin Dashboard</p>
+                <p>Version: Demo</p>
+                <p>Account role: Admin</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+if (localStorage.getItem("mindcareRole") !== "admin") {
+    window.location.replace("index.html");
+}
+
+const navItems = document.querySelectorAll(".nav-item");
+const sections = document.querySelectorAll(".section");
+const pageTitle = document.getElementById("pageTitle");
+
+navItems.forEach(function(item) {
+    item.addEventListener("click", function() {
+        navItems.forEach(function(nav) {
+            nav.classList.remove("active");
+        });
+
+        sections.forEach(function(section) {
+            section.classList.remove("visible");
+        });
+
+        item.classList.add("active");
+        document.getElementById(item.dataset.section).classList.add("visible");
+
+        const titles = {
+            overview: "Admin Dashboard",
+            users: "User Management",
+            games: "Memory Games",
+            reports: "Activity Reports",
+            settings: "Settings"
+        };
+
+        pageTitle.textContent = titles[item.dataset.section];
+    });
+});
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+    localStorage.removeItem("mindcareRole");
+    window.location.href = "index.html";
+});
+</script>
+</body>
+</html>

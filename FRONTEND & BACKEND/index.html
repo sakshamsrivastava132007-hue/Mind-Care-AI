@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MindCare AI | Memory Assistance</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+<body>
+    <!--Language Selection-->
+     <div class="language-switch">
+    <label for="loginLanguage">Language / भाषा:</label>
+    <select id="loginLanguage">
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+    </select>
+</div>
+ <!-- Login Interface -->
+<section id="loginPage" class="login-page">
+    <div class="login-card">
+
+        <div class="login-logo">🧠</div>
+
+        <h1>MindCare AI</h1>
+
+        <p class="login-subtitle">
+            आपके अपनों की देखभाल, अब और आसान
+        </p>
+
+        <h2 id="loginHeading">स्वागत है!</h2>
+
+        <p class="login-description">
+            अपने अकाउंट में लॉगिन करें
+        </p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">ईमेल पता</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="अपना ईमेल दर्ज करें"
+                required
+            >
+
+            <label for="loginPassword">पासवर्ड</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="अपना पासवर्ड दर्ज करें"
+                    required
+                    minlength="6"
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    aria-label="पासवर्ड दिखाएँ"
+                >👁️</button>
+            </div>
+
+            <button type="submit" class="login-button">
+             Login 
+            </button>
+
+        </form>
+
+        <p id="loginMessage" role="status"></p>
+
+        <p class="signup-text">
+            क्या आपका अकाउंट नहीं है?
+            <button type="button" id="showSignup">
+                नया अकाउंट बनाएँ
+            </button>
+        </p>
+
+        <p class="login-footer">
+            ❤️ बुज़ुर्गों के लिए तकनीक और परिवार का साथ
+        </p>
+
+    </div>
+</section>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">🧠</span>
+        <div>
+            <h1>MindCare AI</h1>
+            <p id="tagline">Memory and Daily Assistance</p>
+        </div>
+    </div>
+
+    <select id="languageSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+    </select>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow" id="welcomeLabel">WELCOME TO MINDCARE</p>
+        <h2 id="heroTitle">Keep your mind active, every day.</h2>
+
+        <p id="heroText">
+            Enjoy simple memory games and manage your daily reminders
+            with help from your family.
+        </p>
+
+        <button class="primary-btn" onclick="scrollToGames()" id="startBtn">
+            Start Playing →
+        </button>
+    </div>
+
+    <div class="hero-icon" aria-hidden="true">🌻</div>
+</section>
+
+<main class="container">
+
+    <section class="section-heading">
+        <div>
+            <p class="eyebrow" id="gamesLabel">COGNITIVE ACTIVITIES</p>
+            <h2 id="gamesTitle">Choose Your Activity</h2>
+        </div>
+        <span class="pill" id="gamesCount">3 activities</span>
+    </section>
+
+    <section class="game-grid" id="games">
+
+        <article class="game-card">
+            <div class="card-icon purple">🃏</div>
+            <h3 id="matchTitle">Memory Match</h3>
+            <p id="matchDesc">Find and match pairs of identical pictures.</p>
+            <button class="secondary-btn" onclick="startMatch()" id="matchBtn">
+                Play Game
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="card-icon yellow">🔢</div>
+            <h3 id="numberTitle">Number Memory</h3>
+            <p id="numberDesc">Remember the numbers shown on the screen.</p>
+            <button class="secondary-btn" onclick="startNumber()" id="numberBtn">
+                Play Game
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="card-icon green">🖼️</div>
+            <h3 id="recallTitle">Picture Recall</h3>
+            <p id="recallDesc">Look at pictures and remember what you saw.</p>
+            <button class="secondary-btn" onclick="startRecall()" id="recallBtn">
+                Play Game
+            </button>
+        </article>
+
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <p class="eyebrow" id="progressLabel">YOUR ACTIVITY</p>
+            <h2 id="progressTitle">Progress Dashboard</h2>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <span>🎮</span>
+            <p id="playedLabel">Games Played</p>
+            <strong id="gamesPlayed">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>⭐</span>
+            <p id="scoreLabel">Correct Answers</p>
+            <strong id="correctAnswers">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>📅</span>
+            <p id="streakLabel">Active Days</p>
+            <strong id="activeDays">0</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow" id="reminderLabel">DAILY ROUTINE</p>
+                <h2 id="reminderTitle">Daily Reminders</h2>
+            </div>
+            <span class="panel-icon">⏰</span>
+        </div>
+
+        <form id="reminderForm" class="reminder-form">
+
+            <label>
+                <span id="activityLabel">Activity</span>
+                <input
+                    id="reminderText"
+                    type="text"
+                    placeholder="e.g. Take prescribed medicine"
+                    required
+                    maxlength="100"
+                >
+            </label>
+
+            <label>
+                <span id="timeLabel">Time</span>
+                <input id="reminderTime" type="time" required>
+            </label>
+
+            <button class="primary-btn" type="submit" id="addReminderBtn">
+                + Add Reminder
+            </button>
+
+        </form>
+
+        <p class="small-note" id="reminderNote">
+            Keep your reminders simple. Follow your healthcare
+            professional's instructions for medicines.
+        </p>
+
+        <div id="reminderList" class="reminder-list"></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow" id="caregiverLabel">FAMILY SUPPORT</p>
+                <h2 id="caregiverTitle">Caregiver Dashboard</h2>
+            </div>
+            <span class="panel-icon">👨‍👩‍👧</span>
+        </div>
+
+        <p id="caregiverText">
+            Review recent activities and game performance together.
+            These scores are for activity tracking, not medical diagnosis.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th id="thGame">Activity</th>
+                        <th id="thResult">Result</th>
+                        <th id="thDate">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+
+        <button class="secondary-btn" onclick="exportData()" id="exportBtn">
+            Export Activity Data
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p id="footerText">
+        MindCare AI — Supporting daily activities through accessible technology.
+    </p>
+    <p class="disclaimer" id="disclaimer">
+        This prototype does not diagnose, prevent, or treat dementia.
+        Consult qualified healthcare professionals for medical advice.
+    </p>
+</footer>
+
+<!-- Game modal -->
+<div id="gameModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeGame()" aria-label="Close game">
+            ×
+        </button>
+
+        <h2 id="modalTitle">Memory Game</h2>
+
+        <p id="gameInstructions" class="game-instructions"></p>
+
+        <div id="gameArea"></div>
+
+        <p id="gameFeedback" role="status" aria-live="polite"></p>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
